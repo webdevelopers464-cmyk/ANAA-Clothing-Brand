@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordered Place PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #fceade;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #fff5e6;
+            --bg-header: #25ced1;
+            --text-primary: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --border-color: #ffe8d1;
+            --accent: #ea526f;
+            --accent-light: #ff8a5b;
+            --button-primary: #ea526f;
+            --button-danger: #ea526f;
+            --button-warning: #ff8a5b;
+            --shadow: rgba(37, 206, 209, 0.08);
+        }
+
+        body.dark-mode {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #1a1f3a;
+            --bg-tertiary: #252d4a;
+            --bg-header: #0f1724;
+            --text-primary: #e8eef7;
+            --text-secondary: #a0aac9;
+            --border-color: #2a3355;
+            --accent: #d4aa6a;
+            --accent-light: #e5c186;
+            --button-primary: #d4aa6a;
+            --button-danger: #e74c3c;
+            --button-warning: #f39c12;
+            --shadow: rgba(212, 170, 106, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: #25ced1;
+            color: #ffffff;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        body.dark-mode header {
+            background: linear-gradient(135deg, #0f1724 0%, #1a2847 100%);
+            color: var(--accent);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        body.dark-mode header h1 {
+            color: var(--accent);
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: #ffe8d1;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: 2px solid #ffe8d1;
+        }
+
+        body.dark-mode .toggle-switch {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 8px rgba(139, 95, 191, 0.15);
+        }
+
+        body.dark-mode .toggle-switch .toggle-slider {
+            transform: translateX(30px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Order Form Card */
+        .order-form-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            margin-bottom: 3rem;
+            animation: slideDown 0.5s ease-out;
+            border: 1px solid var(--border-color);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .order-form-card h2 {
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select,
+        body.dark-mode .form-group textarea {
+            background: var(--bg-tertiary);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(234, 82, 111, 0.12);
+        }
+
+        body.dark-mode .form-group input:focus,
+        body.dark-mode .form-group select:focus,
+        body.dark-mode .form-group textarea:focus {
+            box-shadow: 0 0 0 4px rgba(212, 170, 106, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Price Display */
+        .price-display {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+            display: none;
+        }
+
+        /* Select option group styling */
+        .form-group select optgroup {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        body.dark-mode .submit-btn {
+            color: #0a0e27;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 206, 209, 0.25);
+        }
+
+        body.dark-mode .submit-btn:hover {
+            box-shadow: 0 8px 24px rgba(212, 170, 106, 0.35);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Orders Section */
+        .orders-section {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.6s ease-out;
+            border: 1px solid var(--border-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        .orders-section h2 {
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        /* Table Styles */
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow-x: auto;
+        }
+
+        .orders-table thead {
+            background: #25ced1;
+            color: white;
+        }
+
+        body.dark-mode .orders-table thead {
+            background: linear-gradient(135deg, #1a2847 0%, #252d4a 100%);
+            color: var(--accent);
+        }
+
+        .orders-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 2px solid var(--accent);
+            letter-spacing: 0.5px;
+        }
+
+        body:not(.dark-mode) .orders-table th {
+            border-bottom: 2px solid #ffffff;
+        }
+
+        .orders-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .orders-table tbody tr {
+            transition: all 0.2s;
+        }
+
+        .orders-table tbody tr:hover {
+            background: var(--bg-tertiary);
+            border-left: 4px solid var(--accent);
+            padding-left: 4px;
+        }
+
+        body:not(.dark-mode) .orders-table tbody tr:hover {
+            background: #ffe8d1;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            margin-right: 0.5rem;
+            border: 1px solid;
+        }
+
+        .edit-btn {
+            background: transparent;
+            border-color: var(--button-warning);
+            color: var(--button-warning);
+        }
+
+        .edit-btn:hover {
+            background: var(--button-warning);
+            color: #0a0e27;
+            transform: scale(1.05);
+        }
+
+        .delete-btn {
+            background: transparent;
+            border-color: var(--button-danger);
+            color: var(--button-danger);
+        }
+
+        .delete-btn:hover {
+            background: var(--button-danger);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Success Popup */
+        .popup-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        .popup-overlay.active {
+            display: flex;
+        }
+
+        .popup {
+            background: var(--bg-secondary);
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid var(--accent);
+        }
+
+        @keyframes popIn {
+            0%   { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1);   opacity: 1; }
+        }
+
+        .popup .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .popup h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .popup p {
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .popup-close-btn {
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        body.dark-mode .popup-close-btn {
+            color: #0a0e27;
+        }
+
+        .popup-close-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(234, 82, 111, 0.25);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 0 1rem; }
+            .order-form-card, .orders-section { padding: 1.5rem; }
+            header h1 { font-size: 1.3rem; }
+            .orders-table { font-size: 0.85rem; }
+            .orders-table th, .orders-table td { padding: 0.6rem; }
+            .action-btn { padding: 0.4rem 0.7rem; font-size: 0.8rem; margin-bottom: 0.3rem; }
+        }
+
+        .table-wrapper { overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>🛍️ ANAA — Place Your Order</h1>
+        <div class="theme-toggle">
+            <span style="font-size: 1.2rem;">☀️</span>
+            <div class="toggle-switch" id="themeToggle">
+                <div class="toggle-slider"></div>
+            </div>
+            <span style="font-size: 1.2rem;">🌙</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Order Form -->
+        <div class="order-form-card">
+            <h2>Place Your Order</h2>
+            <form id="orderForm" action="https://formspree.io/f/xdalzpqb" method="POST">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number</label>
+                    <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="product">Product</label>
+                    <select id="product" name="product" required onchange="updatePriceDisplay(this)">
+                        <option value="">— Select a Product —</option>
+
+                        <optgroup label="👗 Women's Collection">
+                            <option value="Formals - PKR 8500">Formals — PKR 8,500</option>
+                            <option value="Co-ords - PKR 6200">Co-ords — PKR 6,200</option>
+                            <option value="Kurta - PKR 5200">Kurta — PKR 5,200</option>
+                            <option value="Zara Embroidered Suit - PKR 8500">Zara Embroidered Suit — PKR 8,500</option>
+                            <option value="Gulbahar Co-ord Set - PKR 6200">Gulbahar Co-ord Set — PKR 6,200</option>
+                            <option value="Lawn Printed 3-Piece - PKR 3800">Lawn Printed 3-Piece — PKR 3,800</option>
+                            <option value="Silk Evening Gown - PKR 18500">Silk Evening Gown — PKR 18,500</option>
+                        </optgroup>
+
+                        <optgroup label="👔 Men's Collection">
+                            <option value="Kamiz Shalwar - PKR 4200">Kamiz Shalwar — PKR 4,200</option>
+                            <option value="Kamiz Shalwar Premium - PKR 5500">Kamiz Shalwar Premium — PKR 5,500</option>
+                            <option value="Wedding Sherwani - PKR 22000">Wedding Sherwani — PKR 22,000</option>
+                            <option value="Classic Kameez Shalwar - PKR 4200">Classic Kameez Shalwar — PKR 4,200</option>
+                            <option value="Sherwani Collection - PKR 22000">Sherwani Collection — PKR 22,000</option>
+                            <option value="Waistcoat & Kurta - PKR 7500">Waistcoat &amp; Kurta — PKR 7,500</option>
+                            <option value="Linen Summer Kurta - PKR 3200">Linen Summer Kurta — PKR 3,200</option>
+                        </optgroup>
+
+                        <optgroup label="👕 Tea-Shirts (Men &amp; Women)">
+                            <option value="Tea-Shirt Classic - PKR 2500">Tea-Shirt Classic — PKR 2,500</option>
+                            <option value="Tea-Shirt Printed - PKR 2500">Tea-Shirt Printed — PKR 2,500</option>
+                            <option value="Tea-Shirt Premium - PKR 2500">Tea-Shirt Premium — PKR 2,500</option>
+                        </optgroup>
+
+                        <optgroup label="🧒 Boys &amp; Girls">
+                            <option value="Girls Collection - PKR 2800">Girls Collection — PKR 2,800</option>
+                            <option value="Boys Collection - PKR 2200">Boys Collection — PKR 2,200</option>
+                            <option value="Girls Embroidered Suit - PKR 2800">Girls Embroidered Suit — PKR 2,800</option>
+                            <option value="Boys Kurta Shalwar - PKR 2200">Boys Kurta Shalwar — PKR 2,200</option>
+                            <option value="Girls Fancy Frock - PKR 3500">Girls Fancy Frock — PKR 3,500</option>
+                            <option value="Boys Party Sherwani - PKR 5500">Boys Party Sherwani — PKR 5,500</option>
+                        </optgroup>
+
+                        <optgroup label="🧵 Fabric">
+                            <option value="Unstitched Fabric - PKR 3500">Unstitched Fabric — PKR 3,500</option>
+                            <option value="Ready to Wear - PKR 5500">Ready to Wear — PKR 5,500</option>
+                        </optgroup>
+                    </select>
+                    <div class="price-display" id="priceDisplay"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" name="quantity" value="1" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" placeholder="Enter your delivery address" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Order</button>
+            </form>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="orders-section">
+            <h2>Orders</h2>
+            <div class="table-wrapper">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody"></tbody>
+                </table>
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-state-icon">📦</div>
+                    <h3>No Orders Yet</h3>
+                    <p>Your orders will appear here once you place them</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div class="popup-overlay" id="successPopup">
+        <div class="popup">
+            <div class="success-icon">✅</div>
+            <h3>Order Placed Successfully!</h3>
+            <p>Your order has been received and will be processed shortly.</p>
+            <button class="popup-close-btn" onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // EmailJS credentials
+        const EMAILJS_SERVICE_ID  = 'service_restaurant';
+        const EMAILJS_TEMPLATE_ID = 'template_customer_confirmation';
+        const EMAILJS_PUBLIC_KEY  = 'QzSEVRG3nVMvZ1I7C';
+
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js';
+        script.onload = function() { emailjs.init(EMAILJS_PUBLIC_KEY); };
+        document.head.appendChild(script);
+
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        let editingIndex = -1;
+
+        // ── Pre-fill from URL params ──
+        window.addEventListener('DOMContentLoaded', function () {
+            const params = new URLSearchParams(window.location.search);
+            const productParam = params.get('product');
+            const priceParam   = params.get('price');
+            const qtyParam     = params.get('qty');
+
+            if (productParam && priceParam) {
+                // Find the matching option or set it manually
+                const select = document.getElementById('product');
+                let matched = false;
+                for (let i = 0; i < select.options.length; i++) {
+                    const val = select.options[i].value;
+                    if (val.toLowerCase().includes(productParam.toLowerCase())) {
+                        select.selectedIndex = i;
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched && productParam) {
+                    // Add a dynamic option if not found
+                    const opt = document.createElement('option');
+                    opt.value = `${productParam} - PKR ${priceParam}`;
+                    opt.textContent = `${productParam} — PKR ${parseInt(priceParam).toLocaleString()}`;
+                    opt.selected = true;
+                    select.appendChild(opt);
+                }
+                updatePriceDisplay(select);
+            }
+
+            if (qtyParam) {
+                document.getElementById('quantity').value = qtyParam;
+            }
+        });
+
+        // ── Price display on select change ──
+        function updatePriceDisplay(sel) {
+            const display = document.getElementById('priceDisplay');
+            const val = sel.value;
+            const match = val.match(/PKR (\d+)/);
+            if (match) {
+                display.style.display = 'block';
+                display.textContent = `💰 Unit Price: PKR ${parseInt(match[1]).toLocaleString()}`;
+            } else {
+                display.style.display = 'none';
+                display.textContent = '';
+            }
+        }
+
+        // ── Dark mode ──
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+        }
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+
+        // ── Form submission ──
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = this;
+            const fullName    = document.getElementById('fullName').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const emailValue  = document.getElementById('email').value.trim();
+            const product     = document.getElementById('product').value;
+            const quantity    = parseInt(document.getElementById('quantity').value);
+            const address     = document.getElementById('address').value.trim();
+
+            if (!fullName || !phoneNumber || !emailValue || !product || !quantity || !address) {
+                alert('Please fill in all fields!');
+                return;
+            }
+
+            const priceMatch = product.match(/PKR (\d+)/);
+            const price = priceMatch ? parseInt(priceMatch[1]) : 0;
+            const total = price * quantity;
+
+            const order = { fullName, phoneNumber, email: emailValue, product, quantity, price, total, address, date: new Date().toLocaleString() };
+
+            if (editingIndex === -1) {
+                orders.push(order);
+            } else {
+                orders[editingIndex] = order;
+                editingIndex = -1;
+                document.querySelector('.submit-btn').textContent = 'Submit Order';
+            }
+
+            localStorage.setItem('orders', JSON.stringify(orders));
+            renderOrders();
+            showPopup();
+
+            const formData = new FormData(form);
+            formData.append('_replyto', emailValue);
+            formData.append('_subject', `New ANAA Order: ${product.split(' - ')[0]}`);
+            fetch(form.action, { method: "POST", body: formData, headers: { 'Accept': 'application/json' } })
+                .catch(err => console.log('Owner notification sent'));
+
+            if (typeof emailjs !== 'undefined') {
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                    to_email: emailValue, to_name: fullName,
+                    product_name: product.split(' - ')[0], quantity, price, total, address,
+                    phone: phoneNumber, order_date: new Date().toLocaleString()
+                }).then(() => console.log('✅ Email sent')).catch(err => console.log('Email note:', err));
+            }
+
+            form.reset();
+            document.getElementById('priceDisplay').style.display = 'none';
+        });
+
+        function showPopup()  { document.getElementById('successPopup').classList.add('active'); }
+        function closePopup() { document.getElementById('successPopup').classList.remove('active'); }
+
+        function renderOrders() {
+            const tbody      = document.getElementById('ordersTableBody');
+            const emptyState = document.getElementById('emptyState');
+            if (orders.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            emptyState.style.display = 'none';
+            tbody.innerHTML = orders.map((order, index) => `
+                <tr>
+                    <td>${order.fullName}</td>
+                    <td>${order.phoneNumber}</td>
+                    <td>${order.product.split(' - ')[0]}</td>
+                    <td>${order.quantity}</td>
+                    <td>PKR ${order.price.toLocaleString()}</td>
+                    <td><strong>PKR ${order.total.toLocaleString()}</strong></td>
+                    <td>${order.address}</td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick="editOrder(${index})">✏️ Edit</button>
+                        <button class="action-btn delete-btn" onclick="deleteOrder(${index})">🗑️ Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function editOrder(index) {
+            const order = orders[index];
+            editingIndex = index;
+            document.getElementById('fullName').value    = order.fullName;
+            document.getElementById('phoneNumber').value = order.phoneNumber;
+            document.getElementById('email').value       = order.email || '';
+            document.getElementById('product').value     = order.product;
+            document.getElementById('quantity').value    = order.quantity;
+            document.getElementById('address').value     = order.address;
+            updatePriceDisplay(document.getElementById('product'));
+            document.querySelector('.submit-btn').textContent = 'Update Order';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function deleteOrder(index) {
+            if (confirm('Are you sure you want to delete this order?')) {
+                orders.splice(index, 1);
+                localStorage.setItem('orders', JSON.stringify(orders));
+                renderOrders();
+            }
+        }
+
+        document.getElementById('successPopup').addEventListener('click', function(e) {
+            if (e.target === this) closePopup();
+        });
+
+        renderOrders();
+    </script>
+</body>
+</html>
